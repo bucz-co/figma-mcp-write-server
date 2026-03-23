@@ -8,7 +8,7 @@
   "enableProposedApi": true,
   "enablePrivatePluginApi": true,
   "permissions": ["currentuser", "activeusers"],
-  "editorType": ["figma"],
+  "editorType": ["figma", "figjam"],
   "networkAccess": {
     "allowedDomains": ["*"],
     "reasoning": "This plugin needs to connect to the local MCP server via WebSocket for write operations."

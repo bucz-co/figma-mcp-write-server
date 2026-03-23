@@ -30,9 +30,10 @@ Rather than a thin wrapper around the Figma API, tools are organized for intuiti
 - **Design System:** `figma_styles`, `figma_components`, `figma_instances`, `figma_variables`, `figma_fonts`
 - **Advanced Operations:** `figma_boolean_operations`, `figma_vectors`
 - **Developer Tools:** `figma_dev_resources`, `figma_annotations`, `figma_measurements`, `figma_exports`
+- **FigJam:** `figjam_elements`
 - **System:** `figma_plugin_status`, `figma_pages`, `figma_selection`, `figma_images`
 
-These 24 tools provide complete access to Figma's capabilities - from creating basic shapes and text to building complex design systems with components and variables. Advanced features include boolean operations for combining shapes, vector manipulation for custom paths, and comprehensive export options for developer handoff.
+These 25 tools provide complete access to Figma and FigJam capabilities - from creating basic shapes and text to building complex design systems with components and variables. Advanced features include boolean operations for combining shapes, vector manipulation for custom paths, FigJam board creation with sticky notes and connectors, and comprehensive export options for developer handoff.
 
 See the [Complete Guide](docs/guide.md#tool-reference) for detailed documentation of each tool.
 
@@ -65,7 +66,7 @@ git --version   # Should show 2.0.0 or higher
 
 ### 2. Clone and Build Project
 ```bash
-git clone git@github.com:oO/figma-mcp-write-server.git
+git clone git@github.com:bucz-co/figma-mcp-write-server.git
 cd figma-mcp-write-server
 npm install
 npm run build
@@ -98,7 +99,7 @@ Add this configuration to your Claude Desktop MCP settings file:
 **Optional**: Customize server settings by copying `config.example.yaml` to your platform-specific config directory and editing as needed. See [Configuration Guide](docs/configuration.md) for details.
 
 ## 🎯 Start Creating
-Open Claude Desktop and use any of the 24 available tools to design programmatically
+Open Claude Desktop and use any of the 25 available tools to design programmatically
 
 ### Layout & Structure
 - "Create a header frame with title and subtitle"
@@ -134,7 +135,41 @@ Open Claude Desktop and use any of the 24 available tools to design programmatic
 - "Create image node from existing hash abc123 at position 150,200"
 - "Export image data to Downloads folder in PNG format"
 
+### FigJam Boards
+- "Create a yellow sticky note with text 'User need'"
+- "Create 5 stickies in a row with different colors for brainstorming"
+- "Connect two stickies with an elbowed connector"
+- "Create a flowchart with database, process, and decision shapes"
+- "Update sticky note text and change color to green"
 
+
+
+## 🔍 How It Compares
+
+The Figma MCP ecosystem has 60+ servers. Here's how the major ones differ:
+
+| | This Project | [Official Figma MCP](https://developers.figma.com/docs/figma-mcp-server/) | [figma-use](https://github.com/dannote/figma-use) | [Framelink](https://github.com/GLips/Figma-Context-MCP) | [Talk to Figma](https://github.com/grab/cursor-talk-to-figma-mcp) |
+|---|---|---|---|---|---|
+| **Tools** | 25 | 13 | 100+ | ~3 | 40+ |
+| **Read design** | ✅ | ✅ | ✅ | ✅ | ✅ |
+| **Write/create** | ✅ Full | ⚠️ Limited (5 tools) | ✅ Full | ❌ | ✅ Full |
+| **Edit existing layers** | ✅ | ❌ | ✅ | ❌ | ✅ |
+| **FigJam write** | ✅ Native API | ⚠️ Mermaid only | ❌ | ❌ | ⚠️ Connectors |
+| **FigJam stickies** | ✅ Bulk create/update | ❌ | ❌ | ❌ | ❌ |
+| **FigJam shapes** | ✅ 12 types | ❌ | ❌ | ❌ | ❌ |
+| **Design system** | ✅ Components, variables, styles | ❌ Read only | ✅ | ❌ | ✅ |
+| **Vectors/Boolean** | ✅ | ❌ | ✅ | ❌ | ❌ |
+| **Architecture** | Plugin API + WebSocket | REST API + hosted | CDP (Chrome DevTools) | REST API | WebSocket + Plugin |
+| **Rate limits** | None | 200-600/day (plan-dependent) | None | REST limits | None |
+| **Setup** | Moderate (plugin) | Easy | Easy (npm -g) | Easy (npx) | Moderate (plugin) |
+| **License** | MIT | Proprietary | MIT | MIT | MIT |
+| **Price** | Free | Free (with limits) | Free | Free | Free |
+
+**Key differentiators:**
+- Only server with **native FigJam element creation** (sticky notes, connectors, shapes with text) via Plugin API
+- Supports both **Figma Design and FigJam** editor types with full write access
+- **No rate limits** — direct Plugin API access bypasses REST API constraints
+- **Bulk operations** — create multiple elements in a single tool call
 
 ## 🚧 Current Limitations
 
